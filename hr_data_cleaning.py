@@ -32,7 +32,7 @@ for col in ["Age","Salary_INR","Experience_Years","Performance_Rating"]:
     df[col] = pd.to_numeric(df[col], errors="coerce")
 df["Joining_Date"] = pd.to_datetime(df["Joining_Date"], errors="coerce", dayfirst=True, format="mixed")
 
-# Turn invalid values into missing values using validation ranges.
+# Turn invalid values into missing values using agreed validation ranges.
 df.loc[~df["Age"].between(18,65), "Age"] = np.nan
 df.loc[df["Salary_INR"] <= 0, "Salary_INR"] = np.nan
 df.loc[~df["Experience_Years"].between(0,47), "Experience_Years"] = np.nan
